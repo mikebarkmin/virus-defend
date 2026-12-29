@@ -84,6 +84,7 @@ Pixellab MCP generated the source pixel art. Prompts, seeds, asset/job IDs, and 
 The downloaded Pixellab sources are included, so regenerating runtime assets does not require further generation calls:
 
 ```sh
+python3 -m pip install -r tools/requirements.txt  # Pillow, needed by build_assets.py and verify_assets.py
 python3 tools/build_assets.py all
 python3 tools/build_sfx.py
 python3 tools/verify_assets.py

@@ -30,6 +30,12 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies (Pillow for tools/verify_assets.py)
+        working-directory: virus-defend
+        run: python3 -m pip install -r tools/requirements.txt
       - name: Build Scratch for Java and install it as local.scratch4j:scratch-all:dev
         working-directory: virus-defend
         env:
