@@ -1,0 +1,24 @@
+# Build output
+target/
+dist/
+dependency-reduced-pom.xml
+
+# Local saves
+.saves/
+saves/
+
+# IDE files
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs and OS files
+*.log
+.DS_Store

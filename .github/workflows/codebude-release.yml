@@ -1,0 +1,51 @@
+name: Codebude release zip
+
+# Builds dist/virus-defend-codebude-<version>.zip (tools/release.sh) and attaches it
+# to the GitHub release, so a new release gets its Codebude import zip.
+# The zip builds against the same Scratch for Java commit Codebude bundles.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: virus-defend
+      - uses: actions/checkout@v7
+        with:
+          repository: openpatch/scratch-for-java
+          path: scratch-for-java
+          ref: 500b87a9248ed4cd6e2006837362c11b5c7dcbff # 7.4.0, the version Codebude bundles
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Build Scratch for Java and install it as local.scratch4j:scratch-all:dev
+        working-directory: virus-defend
+        env:
+          SCRATCH4J_DIR: ${{ github.workspace }}/scratch-for-java
+        run: tools/use-local-scratch.sh
+      - name: Build and test the game, pack the Codebude zip
+        working-directory: virus-defend
+        run: |
+          if [ "${{ github.event_name }}" = "release" ]; then
+            tools/release.sh "${GITHUB_REF_NAME#v}"
+          else
+            tools/release.sh
+          fi
+      - name: Attach the zip to the release
+        if: github.event_name == 'release'
+        working-directory: virus-defend
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/virus-defend-codebude-*.zip --clobber

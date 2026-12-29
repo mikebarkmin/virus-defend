@@ -1,0 +1,21 @@
+{
+  "model": "create_image_pixen",
+  "downloadPattern": "https://api.pixellab.ai/mcp/images/<jobId>/download",
+  "images": {
+    "board": {"jobId": "382d162b-e3df-4cef-9ff7-9d67929d4a5b", "assetId": "90a117f0-da42-5d13-8c50-5adb8ca1646d", "seed": 4101, "status": "downloaded"},
+    "cpu": {"jobId": "b8f3c4cd-0f80-40b1-bc57-c1751a415826", "assetId": "0597e036-be46-5289-b8ae-ca9db7ca810e", "seed": 4102, "status": "downloaded", "note": "Returned 64x64; initial job/gallery order was corrected by visual inspection."},
+    "bit_bug": {"jobId": "c4256ad5-f06b-4470-8378-4ebf43560621", "assetId": "2ef34545-d92e-50f0-aaff-403e7bd695db", "seed": 4103, "status": "downloaded", "note": "Returned 32x32; initial job/gallery order was corrected by visual inspection."},
+    "worm": {"jobId": "d225e045-5e7f-41b9-9f4c-62bc2fdf0043", "assetId": "d196202a-0e78-5400-83b7-8fe44a5294b3", "seed": 4104, "status": "downloaded"},
+    "pulse": {"jobId": "dd8f0128-e737-4d49-8df7-47aa89de731c", "assetId": "1818910b-de41-521d-ba3c-47c450f8e44b", "seed": 4105, "status": "downloaded"},
+    "firewall": {"jobId": "516dea54-d112-44fa-90d7-7318769df4d3", "assetId": "6ed5461b-961c-51d8-a882-bbf55231dec6", "seed": 4106, "status": "downloaded"},
+    "emp": {"jobId": "bb568ea0-8db5-401b-9a32-2603f34a9d74", "assetId": "0dbaa959-4801-514a-964b-09816198f9f4", "seed": 4107, "status": "downloaded"},
+    "socket_v1": {"jobId": "476896a4-60ff-4a24-b6af-cdf74508fba8", "assetId": "e188d9b7-0e9a-535b-a34c-60ea32871f9a", "seed": 4108, "status": "downloaded", "note": "Rejected for gameplay readability: looks too much like a small CPU chip."},
+    "socket": {"jobId": "ededfbcb-0dba-4371-bb7b-98db4ec0eacd", "assetId": "df1d641d-2808-5698-bc40-8b8239ba4633", "seed": 4110, "status": "downloaded", "note": "Accepted replacement: explicit empty circular ring; normalized and visually inspected in art/contact-sheet.png."},
+    "pulse_shot": {"jobId": "7117e5fd-d2ff-430e-bdd2-77c292131446", "assetId": "0cb35269-05a4-5256-941b-d8d6b9f6d64c", "seed": 4109, "status": "downloaded"},
+    "bit_bug_walk": {"model": "animate_image", "jobId": "18baad05-8d3c-4b1c-8d52-a2a3227758ed", "assetId": "5da33a90-eeb6-526c-82f2-608aca3255ae", "seed": 4201, "frames": 9, "status": "downloaded", "note": "Eight-frame tripod walk uses indices 0-7 as runtime frames 1-8; index 8 repeats index 0 and is excluded to avoid a loop pause."},
+    "worm_walk": {"model": "animate_image", "jobId": "56ab0a59-1709-4ea3-9ae0-8060fa1f01bb", "assetId": "283abfab-460e-5dfa-8373-53a11c446ce2", "seed": 4202, "frames": 9, "status": "downloaded", "note": "Eight-frame slither uses indices 0-7 as runtime frames 1-8; index 8 repeats index 0 and is excluded to avoid a loop pause."},
+    "pulse_base": {"jobId": "8f2e5ccc-5f28-4094-991e-b977451bc828", "assetId": "0547864d-bb9c-5ceb-9b78-c0a6472ceb9a", "seed": 4203, "status": "downloaded", "note": "Fixed mounting plate; joint center is (16,16)."},
+    "pulse_head_v1": {"jobId": "eac1e54a-ca19-420b-99c5-f418fa8fb9f0", "assetId": "b58c8623-8960-5cf7-ab98-f9b26ed46fa5", "seed": 4204, "status": "rejected", "note": "Rejected after rotation contact-sheet inspection: large pale disc obscured the fixed base."},
+    "pulse_head": {"model": "edit_image_pixen", "jobId": "a81b8497-a0cd-4943-aa9d-84ef79a484d4", "assetId": "fc24e657-5fa2-55f9-a44f-2b6fb5256a41", "seed": 4205, "status": "downloaded", "note": "Accepted small transparent head; Scratch rotation origin (18,16) is aligned to the base joint (16,16)."}
+  }
+}
